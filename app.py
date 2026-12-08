@@ -1,7 +1,13 @@
 PRIORITY = {'critical': 0, 'high': 1, 'normal': 2}
 
 def order_tickets(tickets):
-    return sorted(tickets, key=lambda t: PRIORITY[t['priority']])
+    return sorted(
+        tickets,
+        key=lambda t:(
+            PRIORITY[T['priority']],
+            t.get('id','')
+        )
+    )
 
 if __name__ == '__main__':
     tickets = [{'id': 'SD-1', 'priority': 'normal'},
